@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NIT Past Paper Hub</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- PRE-LOGIN LANDING & SIGN IN VIEW -->
+  <section id="auth-view" class="auth-wrapper">
+    <div class="auth-card">
+      <div class="brand-header">
+        <h1>NIT Past Paper Hub</h1>
+        <p class="subtitle">National Institute of Transport — Academic Repository</p>
+      </div>
+
+      <!-- Aim & Developer Info before Sign In -->
+      <div class="info-box">
+        <div class="info-block">
+          <h3>Aim of the Website</h3>
+          <p>
+            To provide a secure, centralized, and organized platform where students of the National Institute of Transport (NIT) can access verified past examination papers, submit new ones for approval, and share academic advice.
+          </p>
+        </div>
+        <div class="info-block developer-block">
+          <h3>Website Developer</h3>
+          <p><strong>Name:</strong> Jumaa Mulunga (MR_HOLIER)</p>
+          <p><strong>Program:</strong> BSc. in Computer Science</p>
+          <p><strong>Institution:</strong> National Institute of Transport (NIT)</p>
+        </div>
+      </div>
+
+      <!-- Role Switch Tabs -->
+      <div class="role-tabs">
+        <button id="tab-student" type="button" class="tab-btn active" onclick="switchRole('student')">Student Sign In</button>
+        <button id="tab-admin" type="button" class="tab-btn" onclick="switchRole('admin')">Admin Approval</button>
+      </div>
+
+      <!-- Brute-Force Lockout Banner -->
+      <div id="lockout-alert" class="alert alert-danger hidden"></div>
+
+      <!-- Sign In & Create Account Form -->
+      <form id="login-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="login-email">Email Address</label>
+          <input type="email" id="login-email" placeholder="Enter your email" required />
+        </div>
+
+        <div class="form-group">
+          <label for="login-password">Password (not more than 6 numbers/characters)</label>
+          <input
+            type="password"
+            id="login-password"
+            maxlength="6"
+            placeholder="Max 6 digits/characters"
+            oninput="updatePasswordCounter()"
+            required
+          />
+          <small id="pass-counter" class="helper-text">0 / 6 characters</small>
+        </div>
+
+        <div class="card-actions">
+          <button type="submit" id="login-btn" class="btn btn-primary">Sign In</button>
+          <button type="button" id="signup-btn" class="btn btn-secondary" onclick="handleSignUp()">Create Account</button>
+        </div>
+      </form>
+      <p id="login-error" class="error-text hidden"></p>
+    </div>
+  </section>
+
+  <!-- MAIN APP VIEW (AFTER SIGN IN) -->
+  <div id="app-view" class="hidden">
+    <header class="navbar">
+      <div class="nav-left">
+        <h2>NIT Past Paper Hub</h2>
+        <span id="role-badge" class="badge">Student</span>
+      </div>
+      <div class="nav-right">
+        <span id="user-email-display" class="user-email"></span>
+        <input type="password" id="new-password" maxlength="6" placeholder="New pass (max 6)" class="nav-pass-input" />
+        <button type="button" onclick="handleChangePassword()" class="btn btn-outline">Change Password</button>
+        <button type="button" onclick="logout('User logged out safely.')" class="btn btn-outline">Log Out</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- STUDENT SIDE -->
+      <section id="student-panel" class="hidden">
+        <!-- Trending Popular Papers -->
+        <div class="card">
+          <h3>Trending Popular Papers</h3>
+          <div id="trending-list" class="grid-list">
+            <p class="empty-state">No trending papers yet. Approved papers will rank here by views and downloads.</p>
+          </div>
+        </div>
+
+        <!-- Multi-Filter & Relevance Search -->
+        <div class="card">
+          <h3>Search
+
