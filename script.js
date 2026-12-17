@@ -1,7 +1,6 @@
-const SUPABASE_URL = "PASTE_YOUR_SUPABASE_PROJECT_URL_HERE";
-const SUPABASE_ANON_KEY = "PASTE_YOUR_SUPABASE_ANON_KEY_HERE";
-
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const SUPABASE_URL = "https://dqyrbktxkhvrffwzvovl.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRxeXJia3R4a2h2cmZmd3p2b3ZsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NTU2MjAsImV4cCI6MjExMzAzMTYyMH0.aZGdL4qkc5m_1qnoaylaGVkuN6mUa4yrE8Rb6SsJOcUc";
+const superbaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 let currentRole = "student";
 let currentUser = null;
